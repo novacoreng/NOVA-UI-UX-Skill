@@ -158,3 +158,7 @@ The detailed execution specification and test matrix are in `docs/PWA-INSTALLATI
 ## Mandatory phase completion reporting
 
 After every development phase, display the full project phase roadmap and mark each phase accurately: Completed and verified, In progress, Not started, or Blocked. Include a concise summary of implemented work, actual test results, GitHub commit links or SHAs when applicable, unresolved issues, and the next phase. Preserve prior phases in the roadmap so progress is visible over time. Never mark a phase complete solely because it was planned, described, or partially implemented. If tests or deployment verification were not run, explicitly state that limitation. Apply this rule to every project and every phase, including follow-up requests to proceed.
+
+## Production engineering knowledge gate
+
+For all software builds and production audits, read `docs/PRODUCTION-ENGINEERING-KNOWLEDGE.md`. Assess applicable architecture, security, identity, authorization, input validation, web vulnerabilities, database design, backups, caching, reliability, observability, CI/CD, testing, deployment, privacy and accessibility controls. Apply risk-based engineering rather than requiring every infrastructure technology. Verify implementation with evidence, and preserve the mandatory phase completion roadmap.
