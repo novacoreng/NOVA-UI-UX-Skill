@@ -162,3 +162,7 @@ After every development phase, display the full project phase roadmap and mark e
 ## Production engineering knowledge gate
 
 For all software builds and production audits, read `docs/PRODUCTION-ENGINEERING-KNOWLEDGE.md`. Assess applicable architecture, security, identity, authorization, input validation, web vulnerabilities, database design, backups, caching, reliability, observability, CI/CD, testing, deployment, privacy and accessibility controls. Apply risk-based engineering rather than requiring every infrastructure technology. Verify implementation with evidence, and preserve the mandatory phase completion roadmap.
+
+## Mandatory secure signup and cross-device email verification
+
+For every application that implements email/password signup or email confirmation, read and enforce `docs/SECURE-SIGNUP-EMAIL-VERIFICATION.md`. Use the existing authentication provider, preserve project infrastructure isolation, send branded expiring single-use confirmation links to `/auth/confirm`, and direct verified users to `/auth/sign-in`. Support secure approximately five-second polling from the original device when verification occurs on another device, using a short-lived opaque attempt capability that never transfers sessions, credentials or tokens. Require resend abuse controls, environment-specific allowlisted redirect URLs and real delivery, callback, database permission and cross-device tests before deployment. Do not mark production-ready without verified evidence.
