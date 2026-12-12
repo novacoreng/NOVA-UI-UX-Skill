@@ -170,3 +170,14 @@ For every application that implements email/password signup or email confirmatio
 ## Mandatory brand identity design protocol
 
 For every new logo creation request, read and enforce `docs/BRAND-IDENTITY-DESIGN-PROTOCOL.md`. Review accessible project context, generate six separate high-resolution visual concept boards with all ten required elements, and wait for explicit user approval before implementing branding. After approval, prepare and verify the complete production asset package, including genuine SVG vectors, platform icons, splash assets and brand guidelines. Preserve existing approved branding when retrieving or reusing assets. Never invent product features or change approved UI/UX. Report phase completion accurately.
+
+## Mandatory README and operational handover standard
+
+For every project, inspect the entire accessible codebase, configuration, dependency manifests, scripts, migrations and deployment setup before creating or updating README.md. Preserve existing useful documentation. Every project README must include:
+1. How to install and run locally: prerequisites, package manager, exact setup, migration and development commands.
+2. Required environment variables: names, purposes, required/optional status, environment scope and safe placeholders in an example environment file. Never publish real secrets, passwords, API keys or tokens.
+3. How to deploy: actual hosting platform, build commands, environment configuration, migration order, verification and rollback steps.
+4. Connected third-party services: actual providers, purposes, configuration requirements and integration status. Distinguish configured services from placeholders.
+5. How to restore from backup: actual backup locations or provider procedures, database and storage recovery, access requirements, restore order and verification. Never claim backups or restore drills exist without evidence. Flag missing recovery capability and document the proposed procedure separately.
+
+Update README.md after every development phase when setup, dependencies, services, deployment or recovery procedures change. Review it at every phase even if no changes are needed. Verify documented commands where possible, disclose inaccessible code or untested instructions, and include documentation status in the mandatory phase roadmap. Never use the em dash character in project text.
