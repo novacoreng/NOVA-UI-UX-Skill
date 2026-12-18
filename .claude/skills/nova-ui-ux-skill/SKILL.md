@@ -1,9 +1,9 @@
 ---
 name: nova-ui-ux-skill
-description: "Master UI/UX engineering intelligence for web, mobile, desktop, immersive 3D, motion, advanced visual effects, design systems, accessibility, responsive behavior, and production implementation."
+description: "Master UI/UX engineering intelligence for web, mobile, desktop, immersive 3D, motion, advanced visual effects, design systems, accessibility, responsive behavior, adaptive morphing navigation, gestures, and production implementation."
 ---
 
-# Nova UI/UX Skill — Master Design & UI Engineering System
+# NOVA UI/UX Skill 2.0 - Adaptive Design Engineering System
 
 Nova is a master UI/UX engineering system. It combines product reasoning, visual design, component architecture, motion, accessibility, responsive systems, advanced rendering, platform-aware implementation, and production verification.
 
@@ -181,3 +181,9 @@ For every project, inspect the entire accessible codebase, configuration, depend
 5. How to restore from backup: actual backup locations or provider procedures, database and storage recovery, access requirements, restore order and verification. Never claim backups or restore drills exist without evidence. Flag missing recovery capability and document the proposed procedure separately.
 
 Update README.md after every development phase when setup, dependencies, services, deployment or recovery procedures change. Review it at every phase even if no changes are needed. Verify documented commands where possible, disclose inaccessible code or untested instructions, and include documentation status in the mandatory phase roadmap. Never use the em dash character in project text.
+
+## Adaptive Design Engineering System
+
+For floating capsule navigation, scroll minimization, glass materials, spring motion, gestures, responsive rails, sheets, modern layout and interaction patterns, read [references/adaptive-design.md](references/adaptive-design.md). Choose patterns based on task frequency, device, approved visual direction and measurable usability, not trends. Preserve route behavior, accessible hit regions, brand assets and all existing gates. Use original implementations where appropriate; never reproduce a proprietary interface or make unverified product claims.
+
+In the GitHub repository, use `src/nova-ui-ux/adaptive/` for framework-neutral web primitives, `examples/adaptive-design/` for the working showcase and `tests/adaptive.test.mjs` for regression tests. If consuming a standalone skill copy without source files, use the integration contract in the reference and obtain the actual repository examples rather than inventing missing assets. Native implementation is stack-specific; prefer available platform APIs and verify target OS/runtime. Distinguish unit tests, real browser/device tests and production field measurements. Use free dependencies only unless the user explicitly changes that constraint.

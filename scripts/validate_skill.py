@@ -33,3 +33,22 @@ for ref in refs:
         raise SystemExit(1)
 
 print(f"Nova UI/UX Skill validation passed: {len(required)} required files present.")
+
+# Actual distribution paths and adaptive release consistency.
+import json
+metadata = json.loads((ROOT / "skill.json").read_text(encoding="utf-8"))
+plugin = json.loads((ROOT / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
+marketplace = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text(encoding="utf-8"))
+versions = [metadata["version"], plugin["version"], marketplace["metadata"]["version"],
+            marketplace["plugins"][0]["version"]]
+assert len(set(versions)) == 1, f"Inconsistent versions: {versions}"
+for name, path in metadata["entrypoints"].items():
+    assert (ROOT / path).is_file(), f"Missing {name}: {path}"
+adaptive_ref = ".claude/skills/nova-ui-ux-skill/references/adaptive-design.md"
+assert (ROOT / adaptive_ref).is_file()
+assert "references/adaptive-design.md" in skill
+for path in ["src/nova-ui-ux/adaptive/navigation.mjs", "src/nova-ui-ux/adaptive/sheet.mjs",
+             "src/nova-ui-ux/adaptive/adaptive.css", "examples/adaptive-design/index.html",
+             "tests/adaptive.test.mjs", "docs/ADAPTIVE-RELEASE-AUDIT.md"]:
+    assert (ROOT / path).is_file(), f"Missing: {path}"
+print(f"Adaptive release {versions[0]}: entrypoints, metadata and assets present.")

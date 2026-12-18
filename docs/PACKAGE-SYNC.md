@@ -21,3 +21,7 @@ The supplied Nova UI/UX Skill distribution is the reference package for this rep
 - Reference content size: ~21.7 MB
 
 Because GitHub's connected write interface cannot directly stream a local archive as a git push, binary/data-heavy package synchronization may require a local git push or GitHub release upload. The repository structure is intentionally ready for that complete sync.
+
+## 2.15.0 repository-only update
+
+The historical archive is still unavailable. Do not treat the prior sync contract as evidence that CLI assets exist. New adaptive guidance is directly available in the checked-in skill references; new reusable modules live under `src/nova-ui-ux/adaptive/`. Validate actual entrypoint paths and run Node regression tests before publishing.

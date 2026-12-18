@@ -76,3 +76,40 @@ Before declaring a project complete, Nova must:
 ## Skill location
 
 `.claude/skills/nova-ui-ux-skill/`
+
+## NOVA UI/UX Skill 2.0: Adaptive Design Engineering System
+
+Release **2.15.0** (new design-system generation, not a downgrade from 2.14.0). Existing design, branding, PRD/TRD, PWA, secure signup, compliance, debugging and production gates remain authoritative.
+
+- [Adaptive design catalogue and platform guidance](.claude/skills/nova-ui-ux-skill/references/adaptive-design.md): navigation, motion, materials, gestures, responsive layouts and contemporary interaction patterns.
+- [Web primitives](src/nova-ui-ux/adaptive/): scroll-responsive capsule, glass fallback, responsive rail/grid and modal sheet.
+- [Interactive example](examples/adaptive-design/index.html): responsive navigation, glass, layout and gesture demonstration.
+- [Audit and phase tracker](docs/ADAPTIVE-RELEASE-AUDIT.md): limitations and test evidence.
+
+### Local installation and startup
+
+Prerequisites: Git, Python 3.10+ and Node.js 20+ for tests. No npm install or paid API is required for the new web example.
+
+```sh
+git clone https://github.com/novacoreng/NOVA-UI-UX-Skill.git
+cd NOVA-UI-UX-Skill
+python3 scripts/validate_skill.py
+node --test tests/adaptive.test.mjs
+python3 .claude/skills/nova-ui-ux-skill/scripts/search.py adaptive navigation
+python3 .claude/skills/nova-ui-ux-skill/scripts/search.py --design-system "floating navigation"
+python3 -m http.server 8000
+```
+
+Open http://localhost:8000/examples/adaptive-design/. Serve the root so relative module and stylesheet URLs resolve. On Claude-compatible systems, use the existing plugin or skill distribution entrypoint. The old CLI and historical catalog archive are not present on this branch; do not use nonexistent entrypoints. On another coding assistant, supply the existing SKILL.md and associated references from this repository.
+
+### Environment variables and services
+
+The new example and tests require no environment variables, accounts, network dependencies, database, secrets or third-party service. GitHub hosts this repository only; external design sources are reference links, not bundled runtime dependencies. Each consumer project must document its own providers, actual configuration and required environment variables.
+
+### Deployment and rollback
+
+No hosted demo is configured by this release. To host the example, use a static HTTPS host (e.g. a free plan if suitable) and preserve the repository-relative asset paths. Verify actual URLs, MIME types, CSP, scroll/resize behavior, keyboard focus and device accessibility. Do not publish unrelated private project assets. For rollback, revert the specific release commit or redeploy a previously verified version, without force-pushing history.
+
+### Backup and restoration
+
+Repository source can be recovered from the Git history and a verified local clone. No database/storage backup is required for this example. No independent off-site backup or completed restore drill is claimed. To recover, clone the repository, check out the intended verified commit, run the checks above and serve the example. The missing historical archive must be restored from its original authorized copy, not reconstructed from guesses.

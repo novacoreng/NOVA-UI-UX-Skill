@@ -28,3 +28,7 @@ Implementation work must account for complete UI states, responsive behavior, ac
 ## Branding
 
 The project is branded only as **Nova UI/UX Skill**. Do not restore upstream/original branding, links, author attribution, promotional copy, or package names.
+
+## Adaptive design release
+
+For current GitHub contents, use `src/nova-ui-ux/`, the existing Claude skill and its references, and `examples/adaptive-design/`. The historical CLI and canonical data package in the older structure are not available here. Run `python3 scripts/validate_skill.py` and `node --test tests/adaptive.test.mjs` for the new web components; distinguish these from rendered device testing.

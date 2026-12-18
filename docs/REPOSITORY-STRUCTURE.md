@@ -31,3 +31,7 @@ It also includes platform templates for multiple AI coding assistants, reference
 ## Distribution snapshot
 
 The v2.14.0 build contains 682 files and approximately 21.7 MB of source/package content before Git metadata.
+
+## Current GitHub release (2.15.0)
+
+The tree above describes the intended historical package architecture. The checked-in source is `src/nova-ui-ux/`; the working search is `.claude/skills/nova-ui-ux-skill/scripts/search.py`. The full historical canonical catalogs, stack projects, CLI and gallery are not present. The new adaptive web modules live in `src/nova-ui-ux/adaptive/`, interactive example in `examples/adaptive-design/` and Node tests in `tests/`. Never claim absent package content has been synchronized.

@@ -32,6 +32,8 @@ def design_system(query: str) -> str:
         direction = "Liquid Identity / Clean Premium"
     elif any(x in q for x in ("3d", "product configurator", "spatial", "immersive")):
         direction = "3D/WebGL"
+    elif any(x in q for x in ("floating navigation", "morphing navigation", "scroll-responsive", "adaptive navigation")):
+        direction = "Adaptive Navigation / Clean Premium"
     elif any(x in q for x in ("cinematic", "storytelling", "scroll")):
         direction = "Scroll World"
     elif any(x in q for x in ("glass", "frosted", "translucent")):
