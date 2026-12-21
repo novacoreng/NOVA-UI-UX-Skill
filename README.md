@@ -113,3 +113,115 @@ No hosted demo is configured by this release. To host the example, use a static 
 ### Backup and restoration
 
 Repository source can be recovered from the Git history and a verified local clone. No database/storage backup is required for this example. No independent off-site backup or completed restore drill is claimed. To recover, clone the repository, check out the intended verified commit, run the checks above and serve the example. The missing historical archive must be restored from its original authorized copy, not reconstructed from guesses.
+
+## NOVA MCP 1.0.0
+
+NOVA can also be used as a Model Context Protocol (MCP) server. The original skill remains available at its existing location. This release adds read-only access to the reviewed repository knowledge, including the actual source modules, with exact paths, line ranges and content hashes. It does not execute code in a consumer's project, generate design assets, modify files, run external audits, or deploy applications. Historical missing archives and external vendor pointers are not included.
+
+### Install and run locally
+
+Requires Git and Node.js 24 (Node.js 22+ can run the local tools; Node.js 24 was tested). Python 3.10+ is needed for the original skill validator. No paid API, model API key, database or account is needed for local MCP.
+
+```sh
+git clone https://github.com/novacoreng/NOVA-UI-UX-Skill.git
+cd NOVA-UI-UX-Skill
+npm ci
+npm run build
+npm test
+python3 scripts/validate_skill.py
+npm run audit:licenses
+npm audit --omit=dev
+```
+
+Install into an MCP client supporting stdio with its server configuration (replace the absolute path and use the absolute Node executable if necessary):
+
+```json
+{
+  "mcpServers": {
+    "nova": {
+      "command": "node",
+      "args": ["/absolute/path/NOVA-UI-UX-Skill/mcp/stdio.mjs"]
+    }
+  }
+}
+```
+
+Run the build before connecting. Restart the client after rebuilding knowledge. Direct `npm start` is for protocol use, not a human-facing UI; stdio is reserved for MCP messages. Use the direct Node command in the client to avoid npm stdout banners.
+
+### Remote Streamable HTTP
+
+The Vercel endpoint is `/api/mcp` (with a `/mcp` rewrite). Stateless JSON responses, no persistent SSE stream, no write tools. The remote endpoint requires a bearer token and an explicit host allowlist. Use a client supporting Streamable HTTP and custom authorization headers. OAuth, anonymous public access, browser CORS and legacy SSE are not implemented. A client that requires OAuth cannot use this endpoint directly.
+
+Local HTTP testing on loopback:
+
+```sh
+export NOVA_MCP_TOKEN="$(node -e "console.log(require('crypto').randomBytes(32).toString('hex'))")"
+export NOVA_MCP_ALLOWED_HOSTS=127.0.0.1:8787
+npm run start:http
+```
+
+Example remote client configuration (syntax varies by client; replace placeholders securely):
+
+```json
+{
+  "mcpServers": {
+    "nova": {
+      "type": "http",
+      "url": "http://127.0.0.1:8787/mcp",
+      "headers": { "Authorization": "Bearer YOUR_LOCAL_TOKEN" }
+    }
+  }
+}
+```
+
+For a later approved deployment, substitute the verified HTTPS endpoint and its separate token. Do not paste actual tokens into shared configs, prompts or GitHub. Some clients support environment variable substitution or secure secret stores; use those when available.
+
+| Environment variable | Requirement and purpose |
+|---|---|
+| NOVA_MCP_TOKEN | Required for remote; random secret at least 32 characters, separately configured per environment |
+| NOVA_MCP_ALLOWED_HOSTS | Required on Vercel; comma-separated exact host names including port if applicable, no URL scheme or path |
+| NOVA_MCP_ALLOWED_ORIGINS | Optional; comma-separated exact origins, default deny supplied browser origins. Does not enable CORS |
+| NOVA_MCP_PORT | Optional loopback HTTP port, defaults to 8787 |
+
+The stdio server needs none of these variables. The remote server refuses traffic when token or host configuration is absent. Never use HTTP outside loopback. See [.env.example](.env.example).
+
+### MCP tools and quick prompts
+
+| Tool | What it actually returns |
+|---|---|
+| nova_list_knowledge | All reviewed file paths, resource URIs, line counts and hashes |
+| nova_search_knowledge | Ranked keyword search with file and line references |
+| nova_read_knowledge | Original file text for a bounded line range |
+| nova_get_workflow | Source-linked workflow for a specified area and project context |
+| nova_design_direction | PRD/TRD-based design selection instructions |
+| nova_adaptive_navigation | Adaptive navigation source and guidance |
+| nova_branding_workflow | Six-concept brand approval and asset workflow |
+| nova_pwa_workflow | PWA installation and icon requirements |
+| nova_secure_signup | Secure signup and cross-device verification requirements |
+| nova_compliance_checklist | Privacy, accessibility and consumer protection requirements |
+| nova_debug_workflow | Root-cause debugging and verification process |
+| nova_production_checklist | Production verification gates |
+
+The nine MCP prompts are `nova_build`, `nova_design`, `nova_adaptive`, `nova_branding`, `nova_pwa`, `nova_auth`, `nova_compliance`, `nova_debug` and `nova_audit`. Each accepts project context and includes the original skill instructions with applicable source links. Resources are discoverable as `nova://knowledge/<repository-path>`. A client should fetch the exact cited sources, not treat a short brief as the complete skill.
+
+- "Use NOVA MCP to read the PRD/TRD, retrieve the suitable design directions, and ask me which direction to use before starting."
+- "Use NOVA MCP to retrieve the adaptive navigation code and integrate it without changing existing routes or branding."
+- "Use NOVA MCP to plan PWA installation, complete icon setup, and verify the implementation."
+- "Use NOVA MCP to implement secure email verification across devices, then test each scenario."
+- "Use NOVA MCP to review the existing app against its accessibility, privacy and production gates. Report evidence and remaining issues."
+- "Use NOVA MCP to generate six distinct logo concept boards. Wait for selection before implementing the approved brand."
+- "Use NOVA MCP to debug the supplied error, test the fix, update README and list all phases with accurate completion marks."
+
+### Knowledge maintenance
+
+The reviewed manifest is `mcp/knowledge-files.json`. It includes repository knowledge, existing implementation examples, and the original skill. Add new public, reviewed source files explicitly, never customer data, credentials, binary assets, vendor checkouts or unreviewed directories. The build validates regular paths, rejects symlink escapes, and generates an ignored, deterministic index. Run tests after any knowledge change. Search is lexical, not AI-generated or semantic; empty results are legitimate. Existing historical documents may contain outdated paths; current source and current directives take precedence. Source paths and hashes identify the exact snapshot. The MCP release version is independent of the skill package version.
+
+### Vercel deployment, services, backup and rollback
+
+No deployment is authorized by this release. Automatic Git-based Vercel deployment is disabled in `vercel.json`. After approval, create or link a Vercel project with repository root as its root directory, use Node.js 24, and configure the remote variables for the exact preview/production hosts. Build with `npm ci` and `npm run build`, then verify the actual Vercel build and function bundle before manually deploying. Validate HTTPS, authentication, host/origin rejection, resource and tool calls, invalid/large input, absence of caching and logs containing request secrets. Verify with the intended real MCP client. Do not enable automatic deployment without approval. Check Vercel plan terms/limits for intended usage; no paid dependency is required, but hosting quotas and commercial eligibility vary. No public unlimited service is promised. Server-wide distributed abuse/rate limiting, OAuth and per-user authorization are not provided; configure appropriate platform controls before broad public or multi-tenant access.
+
+GitHub is the source host; npm supplies pinned open-source packages; Vercel is the planned host, not a configured live service. No database, analytics, payment processor, user accounts or external requests are used by the tools. This is a protocol server, not a user-facing website, so PWA, app icons and mobile safe areas are not applicable to the server itself. The underlying consumer-project directives remain mandatory.
+
+Restore by cloning the last verified Git commit, running `npm ci`, `npm run build`, the test suite and the skill validator. Recreate the remote token from secure configuration or rotate it; do not restore from Git. No database or service-side data backup is required. To roll back a future Vercel release, redeploy the last verified release and matching environment configuration; revert commits rather than force-pushing. No off-site backup or hosted restore drill is claimed.
+
+See [MCP release audit](docs/MCP-RELEASE-AUDIT.md) for verification scope and licensing.

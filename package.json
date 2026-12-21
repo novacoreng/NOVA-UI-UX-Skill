@@ -1,0 +1,37 @@
+{
+  "name": "nova-ui-ux-mcp",
+  "version": "1.0.0",
+  "description": "An AI skill for professional UI/UX design, implementation guidance, accessibility, responsive behavior, design systems, advanced visual effects, debugging, and production-quality interface verification.",
+  "directories": {
+    "doc": "docs",
+    "example": "examples",
+    "test": "tests"
+  },
+  "scripts": {
+    "build": "node mcp/build-index.mjs && node mcp/audit-licenses.mjs",
+    "start": "node mcp/stdio.mjs",
+    "start:http": "node mcp/local-http.mjs",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "audit:licenses": "node mcp/audit-licenses.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/novacoreng/NOVA-UI-UX-Skill.git"
+  },
+  "keywords": [],
+  "author": "Nova",
+  "license": "MIT",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/novacoreng/NOVA-UI-UX-Skill/issues"
+  },
+  "homepage": "https://github.com/novacoreng/NOVA-UI-UX-Skill#readme",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "zod": "4.6.7"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22 <25"
+  }
+}

@@ -191,3 +191,7 @@ In the GitHub repository, use `src/nova-ui-ux/adaptive/` for framework-neutral w
 ## Modern visual design pattern library
 
 Read `docs/MODERN-VISUAL-DESIGN-PATTERNS.md` when selecting or implementing visual directions. Consider Claymorphism, Bento UI Layouts, Glassmorphism 2.0, Dark Mode Elevation, 3D Soft Realism and Neo-Brutalism based on product fit. Preserve approved UI and branding, use accessible responsive components, and verify performance and fallbacks. These are optional creative directions, not mandatory redesigns.
+
+## NOVA MCP usage
+
+The repository also provides a read-only MCP server. Clients can retrieve the original skill, repository documents and implementation source with exact path and line references through `nova_list_knowledge`, `nova_search_knowledge` and `nova_read_knowledge`. Use the applicable NOVA workflow tools and prompts as discovery aids, not as replacements for reading the complete original instructions. The server cannot inspect or change the consumer project, generate actual branding assets, certify compliance, or deploy anything. Apply all existing mandatory directives and phase gates in the consumer project. See the root README for verified local installation and remote configuration.
