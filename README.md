@@ -114,6 +114,10 @@ No hosted demo is configured by this release. To host the example, use a static 
 
 Repository source can be recovered from the Git history and a verified local clone. No database/storage backup is required for this example. No independent off-site backup or completed restore drill is claimed. To recover, clone the repository, check out the intended verified commit, run the checks above and serve the example. The missing historical archive must be restored from its original authorized copy, not reconstructed from guesses.
 
+## Phase approval and Proceed controls
+
+After each completed development phase, NOVA reports the full phase roadmap and marks completed, in-progress, not-started and blocked work accurately. When the next phase requires explicit user approval, present a clear **Proceed** button or equivalent approval control that starts that phase only after the user activates it. Do not interrupt continuous work when the user has already authorized the next phases. Keep explicit approval gates for production deployment, destructive actions, material scope changes, paid services and other consent-sensitive operations. A button is not approval until the user activates it. See the mandatory phase approval protocol in the skill entrypoint.
+
 ## NOVA MCP 1.0.0
 
 NOVA can also be used as a Model Context Protocol (MCP) server. The original skill remains available at its existing location. This release adds read-only access to the reviewed repository knowledge, including the actual source modules, with exact paths, line ranges and content hashes. It does not execute code in a consumer's project, generate design assets, modify files, run external audits, or deploy applications. Historical missing archives and external vendor pointers are not included.
