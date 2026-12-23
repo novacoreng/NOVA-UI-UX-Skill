@@ -155,6 +155,12 @@ For every new or existing browser-based application that is suitable for install
 
 The detailed execution specification and test matrix are in `docs/PWA-INSTALLATION-IMPLEMENTATION.md`. Read and apply this document whenever implementing PWA installation, and report actual browser/device verification rather than assuming success.
 
+## Phase approval and Proceed control
+
+At the end of each completed phase, decide whether the next phase is already authorized by the user's standing instructions and the agreed project scope. If the next phase requires explicit user approval, present a clear, actionable **Proceed** button or equivalent approval control immediately after the phase report. The control must initiate the next phase only when the user activates it. Do not treat silence, a status view, or a suggested next step as approval.
+
+Do not add a Proceed button after every routine phase. When the user has already authorized continuous execution, proceed automatically through eligible phases and report progress without interrupting the workflow. Keep approval gates for material scope changes, production deployment, destructive actions, paid services, external communications, access to sensitive data, or other actions requiring explicit consent. If a required approval is pending, continue independent work that is already authorized. The phase report must still show the complete roadmap and accurate status for every phase. Never claim a button was created or an action approved unless the actual interface supports it and the user activates it.
+
 ## Mandatory phase completion reporting
 
 After every development phase, display the full project phase roadmap and mark each phase accurately: Completed and verified, In progress, Not started, or Blocked. Include a concise summary of implemented work, actual test results, GitHub commit links or SHAs when applicable, unresolved issues, and the next phase. Preserve prior phases in the roadmap so progress is visible over time. Never mark a phase complete solely because it was planned, described, or partially implemented. If tests or deployment verification were not run, explicitly state that limitation. Apply this rule to every project and every phase, including follow-up requests to proceed.
