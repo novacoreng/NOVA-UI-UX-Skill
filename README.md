@@ -229,3 +229,8 @@ GitHub is the source host; npm supplies pinned open-source packages; Vercel is t
 Restore by cloning the last verified Git commit, running `npm ci`, `npm run build`, the test suite and the skill validator. Recreate the remote token from secure configuration or rotate it; do not restore from Git. No database or service-side data backup is required. To roll back a future Vercel release, redeploy the last verified release and matching environment configuration; revert commits rather than force-pushing. No off-site backup or hosted restore drill is claimed.
 
 See [MCP release audit](docs/MCP-RELEASE-AUDIT.md) for verification scope and licensing.
+
+
+## Mandatory deployment safety and verification protocol
+
+Every project build must follow the [source audit, local verification and controlled Vercel deployment policy](docs/DEPLOYMENT-SAFETY-AND-VERIFICATION.md). No deployment attempts are permitted before the source audit and feasible local checks. Review every code diff before committing, consolidate related fixes into one verified commit, and run TypeScript, lint, tests, dependency/license audits and production builds locally wherever possible. Vercel quota or infrastructure errors are stop conditions. Never retry repeatedly or bypass limits. Only one Preview deployment is permitted after checks pass and quota availability is confirmed. Production remains untouched until the user separately and explicitly approves it. Report the full phase roadmap and show a Proceed control only at genuine approval gates.
